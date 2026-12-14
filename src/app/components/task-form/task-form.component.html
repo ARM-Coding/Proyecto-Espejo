@@ -1,0 +1,24 @@
+<section class="form-section">
+  <form id="form-tareas" (submit)="onSubmit($event)">
+    <input
+      type="text"
+      id="input-titulo"
+      placeholder="¿Qué tienes que programar hoy?..."
+      [value]="titulo"
+      (input)="onTituloInput($event)"
+      required
+    />
+    <select
+      id="select-prioridad"
+      [value]="prioridad"
+      (change)="onPrioridadChange($event)"
+    >
+      @for (opcion of prioridades; track opcion) {
+        <option [value]="opcion" [selected]="opcion === prioridad">
+          {{ opcion }}
+        </option>
+      }
+    </select>
+    <button type="submit">Añadir Tarea</button>
+  </form>
+</section>

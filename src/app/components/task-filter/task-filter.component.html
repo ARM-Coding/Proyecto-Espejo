@@ -1,0 +1,14 @@
+<section class="filter-section" aria-label="Filtrar tareas">
+  @for (filtro of filtros; track filtro) {
+    <button
+      type="button"
+      class="btn-filtro"
+      [class.active]="filtroActual === filtro"
+      [attr.data-filtro]="filtro"
+      [attr.aria-pressed]="filtroActual === filtro"
+      (click)="seleccionarFiltro(filtro)"
+    >
+      {{ filtro }}
+    </button>
+  }
+</section>
